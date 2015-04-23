@@ -48,11 +48,29 @@ The user entry below is added to the **user** collection of the **example-api** 
 
 ## use the SQLA engine instead
 
-edit **local.ini** and change the default value of **nefertari.engine**
+### edit **local.ini** and change the default value of **nefertari.engine**
 
 ```python 
 # Nefertari settings
 #nefertari.engine = nefertari_mongodb
 nefertari.engine = nefertari_sqla
 ```
+### install postgresql-contrib that includes the hstore extension
 
+sudo apt-get install postgresql postgresql-contrib
+
+After creating postgres db **example_api** and a server restart, a user is inserted.
+
+```
+$ psql -d example_api                                                                                                                         
+psql (9.3.6)
+Type "help" for help.
+
+example_api=# SELECT username, email, groups FROM users;
+ username |      email      | groups  
+----------+-----------------+---------
+ system   | user@domain.com | {admin}
+(1 row)
+
+example_api=# 
+```
