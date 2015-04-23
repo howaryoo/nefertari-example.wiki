@@ -45,3 +45,14 @@ The user entry below is added to the **user** collection of the **example-api** 
     }
 }
 ```
+
+## use the SQLA engine instead
+
+edit **local.ini** and change the default value of **nefertari.engine**
+
+```python 
+# Nefertari settings
+#nefertari.engine = nefertari_mongodb
+nefertari.engine = nefertari_sqla
+```
+
